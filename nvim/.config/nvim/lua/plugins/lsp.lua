@@ -30,6 +30,9 @@ return {
       })
 
       vim.lsp.config("gopls", {
+        cmd = { "gopls" },
+        filetypes = { "go", "gomod", "gowork", "gotmpl" },
+        root_markers = { "go.work", "go.mod", ".git" },
         settings = {
           gopls = {
             analyses = { unusedparams = true, shadow = true },
@@ -38,6 +41,7 @@ return {
           },
         },
       })
+      vim.lsp.enable("gopls")
 
       vim.lsp.config("lua_ls", {
         settings = {
@@ -49,7 +53,7 @@ return {
       })
 
       require("mason-lspconfig").setup({
-        ensure_installed = { "gopls", "lua_ls" , "basedpyright"},
+        ensure_installed = { "lua_ls", "basedpyright" },
         automatic_enable = true,
       })
     end,

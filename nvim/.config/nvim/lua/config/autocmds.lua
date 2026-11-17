@@ -6,17 +6,17 @@ autocmd("TextYankPost", {
   callback = function() vim.highlight.on_yank() end,
 })
 
--- nvim 0.12.3 bug: bundled lua treesitter query references non-existent "operator" field
 autocmd("FileType", {
-  pattern = "lua",
-  group = augroup("disable_lua_ts", { clear = true }),
-  callback = function(args)
-    pcall(vim.treesitter.stop, args.buf)
+  pattern = "markdown",
+  group = augroup("markdown_wrap", { clear = true }),
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
   end,
 })
 
 -- auto-reload files changed outside of neovim
-autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+autocmd({ "FocusGained", "BufEnter" }, {
   group = augroup("auto_reload", { clear = true }),
   callback = function()
     if vim.fn.mode() ~= "c" then
