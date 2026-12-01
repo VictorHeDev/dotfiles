@@ -28,7 +28,7 @@ unambiguous.
    ```bash
    git clone git@github.com:VictorHeDev/dotfiles.git ~/dotfiles
    cd ~/dotfiles
-   stow --target "$HOME" ssh
+   stow --dotfiles --target "$HOME" ssh
    ```
 
 2. Install Ansible and linting tools on the controller.

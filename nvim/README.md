@@ -7,7 +7,7 @@ Minimal hand-rolled config using lazy.nvim. Managed with GNU Stow.
 ```bash
 git clone https://github.com/VictorHeDev/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow nvim
+stow --dotfiles nvim
 nvim  # lazy.nvim bootstraps and installs all plugins on first launch
 ```
 

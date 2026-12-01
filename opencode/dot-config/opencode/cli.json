@@ -17,5 +17,8 @@
   },
   "terminal": {
     "title": true
+  },
+  "session": {
+    "sidebar": "hide"
   }
 }

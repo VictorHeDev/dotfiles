@@ -44,6 +44,10 @@ previews before applying changes.
 
 ## Stow packages
 
+Package files use the `dot-` prefix (`zsh/dot-zshrc` → `~/.zshrc`), so nothing in
+the repo is a hidden file. **`--dotfiles` is required on every stow invocation**,
+including unstowing — without it stow links `dot-zshrc` literally.
+
 | Package | Contents |
 |---|---|
 | `aliases` | Shell aliases |
@@ -58,10 +62,10 @@ previews before applying changes.
 
 To manually stow a package:
 ```bash
-stow --target "$HOME" <package>
+stow --dotfiles --target "$HOME" <package>
 ```
 
 To preview what stow will do without making changes:
 ```bash
-stow --dry-run --target "$HOME" <package>
+stow --dotfiles --dry-run --target "$HOME" <package>
 ```
