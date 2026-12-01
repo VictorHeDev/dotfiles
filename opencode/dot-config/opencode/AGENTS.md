@@ -1,11 +1,12 @@
-# Claude User Instructions
+# Global instructions
 
 ## Environment
-- **OS**: macOS (Apple Silicon) and Ubuntu Linux
+- **OS**: macOS (Apple Silicon) and Ubuntu/Debian Linux
 - **Shell**: zsh with Starship prompt
 - **Editor**: neovim (`nvim`)
 - **Terminal**: Ghostty
-- **Dotfiles**: managed with GNU Stow at `~/dotfiles`
+- **Dotfiles**: GNU Stow at `~/dotfiles`. Package files use the `dot-` prefix
+  (`zsh/dot-zshrc` → `~/.zshrc`), so every stow invocation needs `--dotfiles`.
 
 ## Code Style
 - Prefer concise, minimal solutions — no over-engineering
@@ -27,5 +28,5 @@
 - Always prefer ripgrep (`rg`) over grep, `fd` over find, `bat` over cat when available
 
 ## Repository Context
-- Work projects live under `~/work/` (separate git identity configured via `.gitconfig-work`)
-- Homelab server: `homelab` (192.168.1.194, user `wood`)
+- Work projects live under `~/work/` (separate git identity via `includeIf` in `.gitconfig`)
+- Homelab server: SSH alias `homelab` (192.168.1.25, user `wood`), Ubuntu headless

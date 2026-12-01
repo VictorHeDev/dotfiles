@@ -87,7 +87,7 @@ STOW_TARGET="$HOME"
 
 cd "$STOW_DIR"
 
-stow --dotfiles --target "$STOW_TARGET" aliases git ssh zsh ghostty hammerspoon claude nvim opencode
+stow --dotfiles --target "$STOW_TARGET" aliases git ssh zsh ghostty hammerspoon nvim opencode
 
 echo "✅ Core dotfiles stowed"
 
