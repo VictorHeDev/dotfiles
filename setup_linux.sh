@@ -60,7 +60,7 @@ STOW_TARGET="$HOME"
 
 cd "$STOW_DIR"
 
-stow --target "$STOW_TARGET" aliases git ssh zsh claude
+stow --target "$STOW_TARGET" aliases git ssh zsh claude nvim opencode
 
 echo "✅ Core dotfiles stowed"
 

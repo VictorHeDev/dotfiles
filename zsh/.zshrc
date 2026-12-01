@@ -115,3 +115,6 @@ else
     [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
         source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+
+# opencode
+[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"

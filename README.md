@@ -51,6 +51,8 @@ previews before applying changes.
 | `git` | `.gitconfig`, `.gitignore` |
 | `ghostty` | Terminal config |
 | `hammerspoon` | Window management (macOS only) |
+| `nvim` | Neovim config (`~/.config/nvim`, lazy.nvim) |
+| `opencode` | OpenCode `config.json` / `cli.json` |
 | `ssh` | SSH config |
 | `zsh` | `.zshrc`, `.zshenv`, `.zprofile` |
 
