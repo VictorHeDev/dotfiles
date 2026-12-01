@@ -18,6 +18,7 @@ nvim  # lazy.nvim bootstraps and installs all plugins on first launch
 |--------|---------|
 | [lazy.nvim](https://github.com/folke/lazy.nvim) | Plugin manager, self-bootstrapping |
 | [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Colorscheme |
+| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting, indentation (master branch, Neovim 0.11) |
 
 ### LSP & Completion
 | Plugin | Purpose |
@@ -25,7 +26,7 @@ nvim  # lazy.nvim bootstraps and installs all plugins on first launch
 | [mason.nvim](https://github.com/williamboman/mason.nvim) | Installs LSP servers, linters, formatters |
 | [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridges mason with Neovim's built-in LSP |
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine |
-| [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting (goimports + gofmt on save) |
+| [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting on save (goimports + gofmt, stylua, ruff) |
 
 ### Navigation
 | Plugin | Purpose |

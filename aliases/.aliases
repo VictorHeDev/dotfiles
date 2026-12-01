@@ -25,29 +25,28 @@ alias ll='ls -AFlhtr'               # Show the latest info
 alias l='ll'                        # Yeah, I make mistakes!
 alias latr="ls -alhtr"              # Commonly used ls command
 
-alias grep='grep --color=auto'
-alias fgrep='fgrep --color=auto'
-alias egrep='egrep --color=auto'
-alias ngrep="grep --color=auto -n"   # Colored grep with line numbers
-alias negrep="egrep --color=auto -n" # Colored egrep with line numbers
-alias nfgrep="fgrep --color=auto -n" # Colored fgrep with line numbers
-
 alias du="du -sh"                   # Disk usage
 alias rm="rm -i"                    # ask user to confirm deletion
 
-if [[ "$OS" == "Darwin" ]]; then
+if command -v eza >/dev/null; then
+    alias ls='eza --group-directories-first --icons=auto'
+    alias ll='eza -la --group-directories-first --icons=auto'
+    alias latr='eza -la --sort=modified --reverse --group-directories-first --icons=auto'
+    alias tree='eza --tree --group-directories-first --icons=auto'
+elif [[ "$OS" == "Darwin" ]]; then
     alias ls='ls -GCF'              # Colored ls (macOS)
-    alias df="df -h"                # Human-readable disk space
 else
     alias ls='ls --color=auto -CF'  # Colored ls (Linux)
+fi
+
+if [[ "$OS" == "Darwin" ]]; then
+    alias df="df -h"                # Human-readable disk space
+else
     alias dir='dir --color=auto'
     alias vdir='vdir --color=auto'
     alias df="df -Tha --total"      # Display free disk space
     alias free="free -mt"           # Available RAM
 fi
-
-# -- SSH --
-alias ssh_wood='ssh wood@192.168.1.194'
 
 # -- Docker --
 alias dc="docker compose"

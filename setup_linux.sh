@@ -15,14 +15,57 @@ sudo apt install -y \
     stow \
     zsh \
     curl \
+    wget \
     jq \
+    unzip \
+    build-essential \
     ripgrep \
     fd-find \
     fzf \
     zsh-autosuggestions \
     zsh-syntax-highlighting
 
+# Optional niceties that are not in every Ubuntu release's repos
+sudo apt install -y bat eza || echo "⚠️  bat/eza not available via apt, skipping"
+
 # Packages not in standard apt repos — install via alternative methods
+# neovim (apt ships 0.9, the config needs >= 0.11)
+if ! command -v nvim >/dev/null 2>&1 || [[ "$(nvim --version | head -1)" != *"v0.11"* ]]; then
+    echo "📦 Installing neovim..."
+    ARCH="$(uname -m)"
+    case "$ARCH" in
+        x86_64) NVIM_ASSET="nvim-linux-x86_64" ;;
+        aarch64) NVIM_ASSET="nvim-linux-arm64" ;;
+        *) echo "⚠️  Unsupported architecture $ARCH, skipping neovim"; NVIM_ASSET="" ;;
+    esac
+    if [[ -n "$NVIM_ASSET" ]]; then
+        tmpdir="$(mktemp -d)"
+        curl -sL "https://github.com/neovim/neovim/releases/latest/download/${NVIM_ASSET}.tar.gz" -o "$tmpdir/nvim.tar.gz"
+        sudo tar -C /opt -xzf "$tmpdir/nvim.tar.gz"
+        sudo ln -sf "/opt/${NVIM_ASSET}/bin/nvim" /usr/local/bin/nvim
+        rm -rf "$tmpdir"
+    fi
+fi
+
+# lazygit (x86_64)
+if ! command -v lazygit >/dev/null 2>&1; then
+    echo "📦 Installing lazygit..."
+    LAZYGIT_VERSION="$(curl -s https://api.github.com/repos/jesseduffield/lazygit/releases/latest | jq -r '.tag_name' | tr -d v)"
+    curl -sL "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz" -o /tmp/lazygit.tar.gz
+    sudo tar -C /usr/local/bin -xzf /tmp/lazygit.tar.gz lazygit
+    rm /tmp/lazygit.tar.gz
+fi
+
+# github cli
+if ! command -v gh >/dev/null 2>&1; then
+    echo "📦 Installing gh..."
+    sudo mkdir -p -m 755 /etc/apt/keyrings
+    curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+    sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+    sudo apt update && sudo apt install -y gh
+fi
+
 # git-delta
 if ! command -v delta >/dev/null 2>&1; then
     echo "📦 Installing git-delta..."

@@ -20,5 +20,6 @@ opt.splitright = true
 opt.splitbelow = true
 opt.cursorline = true
 opt.autoread = true
-opt.cmdheight = 0  -- hides cmd bar
+opt.winborder = "rounded"
+opt.cmdheight = 1
 opt.clipboard = "unnamedplus"

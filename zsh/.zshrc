@@ -100,6 +100,9 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 # bat: on Ubuntu the binary is "batcat" due to a name conflict
 command -v batcat >/dev/null && alias bat='batcat'
 
+# fd: on Ubuntu the binary is "fdfind" due to a name conflict
+command -v fdfind >/dev/null && alias fd='fdfind'
+
 if [[ -n "$REX_BIN_DIR" ]]; then
     export PATH="$REX_BIN_DIR:$PATH"
 fi
