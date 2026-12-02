@@ -25,6 +25,7 @@ nvim  # lazy.nvim bootstraps and installs all plugins on first launch
 |--------|---------|
 | [mason.nvim](https://github.com/williamboman/mason.nvim) | Installs LSP servers, linters, formatters |
 | [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) | Bridges mason with Neovim's built-in LSP |
+| [mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) | Installs formatters and LSPs declared in `plugins/tools.lua` on start |
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting on save (goimports + gofmt, stylua, ruff) |
 

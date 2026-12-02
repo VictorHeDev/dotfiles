@@ -4,9 +4,18 @@
 brew 'stow'
 brew 'git'
 brew 'gh'
-brew 'pyenv'
+brew 'uv'        # python versions, venvs, CLI tools
 brew 'jq'
+brew 'yq'
 brew 'tldr'
+brew 'just'      # task runner (justfile)
+brew 'shellcheck'
+brew 'shfmt'
+brew 'go'        # toolchain for gopls/gofmt/goimports
+
+# ansible (automation/)
+brew 'ansible'
+brew 'ansible-lint'
 
 # search & navigation (replaces grep/find/cat/tree/ls)
 brew 'ripgrep'
@@ -25,6 +34,10 @@ brew 'git-delta' # better git diffs
 
 # monitoring
 brew 'btop'
+brew 'lazydocker' # TUI for the compose services
+
+# shell history
+brew 'atuin'
 
 # NVIM
 brew 'neovim'

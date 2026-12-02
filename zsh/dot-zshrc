@@ -64,10 +64,8 @@ compinit
 # ========================= TOOLS ==========================
 export PATH="$HOME/.local/bin:$PATH"
 
-# pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d "$PYENV_ROOT/bin" ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-command -v pyenv >/dev/null && eval "$(pyenv init -)"
+# uv (Python versions, venvs, CLI tools)
+command -v uv >/dev/null && eval "$(uv generate-shell-completion zsh)"
 
 if [[ "$OS" == "Darwin" ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -121,3 +119,6 @@ fi
 
 # opencode
 [[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
+
+# atuin (shell history) — binds Ctrl-R, so it goes after fzf's key bindings
+command -v atuin >/dev/null && eval "$(atuin init zsh)"

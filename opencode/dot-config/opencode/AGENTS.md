@@ -22,7 +22,7 @@
 
 ## Tools & Packages
 - Package manager: Homebrew on macOS, apt on Linux
-- Python version management: pyenv
+- Python version management: uv (`uv python`, `uv venv`, `uvx`)
 - Git UI: lazygit
 - Docker UI: docker compose (`dc` alias)
 - Always prefer ripgrep (`rg`) over grep, `fd` over find, `bat` over cat when available

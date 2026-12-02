@@ -42,6 +42,34 @@ The setup scripts will:
 - Install packages
 - Set up dotfiles via stow
 
+## Verification
+
+The repo has a [`justfile`](justfile) so config changes can be checked before
+they reach another machine:
+
+```bash
+just          # list recipes
+just check    # shellcheck + shfmt + neovim config load
+just stow     # link this OS's packages
+just stow-check  # dry run, shows what stow would change
+```
+
+`just check` needs `shellcheck` and `shfmt`; `nvim-check` needs Neovim >= 0.11.
+
+## Shell history (atuin)
+
+`atuin` replaces the flat history file with a searchable SQLite database
+(Ctrl-R). Local-only by default:
+
+```bash
+atuin import auto      # pull in existing zsh history once
+atuin search <text>    # or just Ctrl-R
+atuin stats
+```
+
+Sync across machines is opt-in (`atuin register`) and the hosted service is
+paid; `atuin-server` self-hosts for free.
+
 ## Machine automation
 
 The [`automation/`](automation/README.md) directory contains the Ansible
