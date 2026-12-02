@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-echo "Setting up this Mac. Installing brew packages and casks."
-brew bundle -v
-
-echo "Done!"
+echo "Installing Homebrew packages from brew/Brewfile.core"
+brew bundle --file "$(dirname "$0")/brew/Brewfile.core"

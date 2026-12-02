@@ -64,10 +64,8 @@ compinit
 # ========================= TOOLS ==========================
 export PATH="$HOME/.local/bin:$PATH"
 
-# pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d "$PYENV_ROOT/bin" ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-command -v pyenv >/dev/null && eval "$(pyenv init -)"
+# uv (Python versions, venvs, CLI tools)
+command -v uv >/dev/null && eval "$(uv generate-shell-completion zsh)"
 
 if [[ "$OS" == "Darwin" ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -100,6 +98,9 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 # bat: on Ubuntu the binary is "batcat" due to a name conflict
 command -v batcat >/dev/null && alias bat='batcat'
 
+# fd: on Ubuntu the binary is "fdfind" due to a name conflict
+command -v fdfind >/dev/null && alias fd='fdfind'
+
 if [[ -n "$REX_BIN_DIR" ]]; then
     export PATH="$REX_BIN_DIR:$PATH"
 fi
@@ -115,3 +116,9 @@ else
     [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
         source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+
+# opencode
+[[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
+
+# atuin (shell history) — binds Ctrl-R, so it goes after fzf's key bindings
+command -v atuin >/dev/null && eval "$(atuin init zsh)"

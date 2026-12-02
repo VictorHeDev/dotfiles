@@ -1,48 +1,58 @@
-# install packages
-tap 'buo/cask-upgrade'
-brew 'mas'
+# Core macOS packages
 
 # brew install
-brew 'wget'
 brew 'stow'
-brew 'pyenv'
-brew 'gh'
 brew 'git'
-brew 'tree'
+brew 'gh'
+brew 'uv'        # python versions, venvs, CLI tools
 brew 'jq'
+brew 'yq'
 brew 'tldr'
-brew 'coreutils'
-brew 'gawk'
-brew 'gsed'
-brew 'gnu-getopt'
-brew 'grep'
+brew 'just'      # task runner (justfile)
+brew 'shellcheck'
+brew 'shfmt'
+brew 'go'        # toolchain for gopls/gofmt/goimports
+
+# ansible (automation/)
+brew 'ansible'
+brew 'ansible-lint'
+
+# search & navigation (replaces grep/find/cat/tree/ls)
 brew 'ripgrep'
+brew 'fd'
+brew 'fzf'
 brew 'bat'
-brew 'direnv'  # secrets management
+brew 'eza'
 
 # SHELL
 brew 'zsh-autosuggestions'
 brew 'zsh-completions'
 brew 'zsh-syntax-highlighting'
-brew 'fzf'
-brew 'fd'
 brew 'starship'  # prompt
 brew 'zoxide'    # smarter cd
 brew 'git-delta' # better git diffs
-brew 'eza'  # replacement for ls
+
+# monitoring
+brew 'btop'
+brew 'lazydocker' # TUI for the compose services
+
+# shell history
+brew 'atuin'
 
 # NVIM
 brew 'neovim'
 brew 'lazygit'
 
-# casks
-cask 'hammerspoon'
-cask 'alfred'  # spotlight replacement
-cask 'obsidian'
-cask 'ghostty'  # terminal emulator
-cask 'insomnia'
-cask 'bitwarden'
+# CLI companions
+brew 'bitwarden-cli'
 
-# fonts
-cask 'font-fira-code'
+# casks
+cask 'hammerspoon' # window management
+cask 'alfred'      # launcher
+cask 'ghostty'     # terminal emulator
+cask 'obsidian'
+cask 'bruno'       # API client
+cask 'bitwarden'   # password manager
+
+# fonts (Ghostty default is JetBrains Mono)
 cask 'font-jetbrains-mono'

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "leader": "ctrl+space",
+    "diff.open": "<leader>d"
+  },
+  "leader": {
+    "timeout": 800
+  },
+  "diffs": {
+    "source": "turn",
+    "tree": true
+  },
+  "theme": {
+    "name": "system",
+    "mode": "system"
+  },
+  "terminal": {
+    "title": true
+  },
+  "session": {
+    "sidebar": "hide"
+  }
+}

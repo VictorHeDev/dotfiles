@@ -5,8 +5,8 @@ echo "📍 Dotfiles directory: $DOTFILES_DIR"
 
 # ===================== Brewfile Installation =====================
 if ! command -v brew >/dev/null 2>&1; then
-  echo "🍺 Installing Homebrew..."
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    echo "🍺 Installing Homebrew..."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
 # Check if homebrew is available
@@ -17,8 +17,8 @@ brew bundle --file "$DOTFILES_DIR/brew/Brewfile.core"
 
 # Optional Kubernetes tools
 if [[ "${INSTALL_K8S:-false}" == "true" ]]; then
-  echo "☸️  Installing Kubernetes tools..."
-  brew bundle --file "$DOTFILES_DIR/brew/Brewfile.k8s"
+    echo "☸️  Installing Kubernetes tools..."
+    brew bundle --file "$DOTFILES_DIR/brew/Brewfile.k8s"
 fi
 
 echo "✅ Homebrew setup complete"
@@ -30,16 +30,16 @@ echo "🔐 Fixing Zsh compinit permissions..."
 BREW_ZSH_DIR="/opt/homebrew/share"
 
 if [[ -d "$BREW_ZSH_DIR" ]]; then
-  echo "💡 Ensuring $BREW_ZSH_DIR is owned by current user..."
-  sudo chown -R $(whoami) "$BREW_ZSH_DIR"
+    echo "💡 Ensuring $BREW_ZSH_DIR is owned by current user..."
+    sudo chown -R "$(whoami)" "$BREW_ZSH_DIR"
 
-  echo "💡 Removing group/other write permissions..."
-  chmod go-w "$BREW_ZSH_DIR"
-  chmod -R go-w "$BREW_ZSH_DIR/zsh" 2>/dev/null || true
+    echo "💡 Removing group/other write permissions..."
+    chmod go-w "$BREW_ZSH_DIR"
+    chmod -R go-w "$BREW_ZSH_DIR/zsh" 2>/dev/null || true
 
-  echo "✅ Zsh compinit directories fixed."
+    echo "✅ Zsh compinit directories fixed."
 else
-  echo "⚠️ $BREW_ZSH_DIR does not exist. Skipping compinit fix."
+    echo "⚠️ $BREW_ZSH_DIR does not exist. Skipping compinit fix."
 fi
 
 # ======================== FINDER ========================
@@ -87,7 +87,7 @@ STOW_TARGET="$HOME"
 
 cd "$STOW_DIR"
 
-stow --target "$STOW_TARGET" aliases git ssh zsh ghostty hammerspoon claude
+stow --dotfiles --target "$STOW_TARGET" aliases git ssh zsh ghostty hammerspoon nvim opencode
 
 echo "✅ Core dotfiles stowed"
 
