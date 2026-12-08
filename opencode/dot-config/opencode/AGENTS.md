@@ -4,7 +4,7 @@
 - **OS**: macOS (Apple Silicon) and Ubuntu/Debian Linux
 - **Shell**: zsh with Starship prompt
 - **Editor**: neovim (`nvim`)
-- **Terminal**: Ghostty
+- **Terminal**: Rex
 - **Dotfiles**: GNU Stow at `~/dotfiles`. Package files use the `dot-` prefix
   (`zsh/dot-zshrc` → `~/.zshrc`), so every stow invocation needs `--dotfiles`.
 
