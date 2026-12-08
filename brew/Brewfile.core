@@ -7,7 +7,6 @@ brew 'gh'
 brew 'uv'        # python versions, venvs, CLI tools
 brew 'jq'
 brew 'yq'
-brew 'tldr'
 brew 'just'      # task runner (justfile)
 brew 'shellcheck'
 brew 'shfmt'

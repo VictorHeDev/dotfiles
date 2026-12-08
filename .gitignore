@@ -7,3 +7,5 @@ automation/.venv/
 automation/*.retry
 automation/vault.yml
 automation/vault_*.yml
+
+opencode/dot-config/opencode/service.json
