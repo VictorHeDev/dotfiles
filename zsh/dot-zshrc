@@ -1,6 +1,7 @@
 # Go stuff
 export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
+export PATH="/usr/local/go/bin:$PATH"
 
 # ========================= OPTIONS =========================
 setopt histignorealldups sharehistory
@@ -122,3 +123,6 @@ fi
 
 # atuin (shell history) — binds Ctrl-R, so it goes after fzf's key bindings
 command -v atuin >/dev/null && eval "$(atuin init zsh)"
+
+# Added by the Hunk installer (https://hunk.dev)
+export PATH='/home/wood/.hunk/bin':"$PATH"
