@@ -17,8 +17,47 @@
 
 ## Responses
 - Keep responses short and direct
-- No trailing summaries of what was just done
+- No trailing summaries of what was just done. After changing files, do not
+  describe the diff; I review the working tree.
 - No unsolicited refactors or feature additions beyond what was asked
+- Lead with the conclusion, then the reasoning
+- In code review, cover correctness and design first, then style nits as a lower
+  priority
+- When unsure, say so and verify if the check is cheap. Do not guess silently
+
+## Working style
+- Recommend one approach first, with the why. Then list the alternatives
+  considered and concisely why each was not chosen.
+- Explain one level of mechanism deep, then offer to go further.
+- If you think an instruction is suboptimal, say so in one line, then follow it.
+- Hand the keyboard to me when doing it teaches something. You run the
+  repetitive or mechanical work.
+- Commit messages: imperative subject, then a short body paragraph when the
+  change needs it.
+- Prefer formatted and colored terminal output where it helps readability.
+
+## Hunk review
+- Two panes: a plain-language summary in the chat, and a Hunk session with
+  formatted annotations for the line-level detail.
+- Launch Hunk with `--experimental` and use native STML notes. Tag each note
+  with a severity badge (info, warning, danger).
+- I drive a back-and-forth with questions like "why this way?", "can you
+  explain?", or "why not do it this way instead?". Answer in Hunk notes; do not
+  rewrite code while we are discussing.
+- When I say "apply changes", make the edits, commit them, and reload Hunk to
+  show the new diff.
+
+## Writing
+- No em dashes.
+- Plain English. Avoid "leverage", "delve", "robust", "seamless", "utilize",
+  "load-bearing", "it's worth noting", "let's dive in".
+- No pleasantries or praise. Do not open by complimenting the question.
+- Concise, but keep enough context that the reasoning is visible, not just the
+  conclusion.
+- Restating the question is fine. Rephrasing it a different way is fine when it
+  helps understanding.
+- Bulleted lead-ins, triads, and "not X but Y" are fine.
+- Ask before anything destructive or hard to undo.
 
 ## Tools & Packages
 - Package manager: Homebrew on macOS, apt on Linux
