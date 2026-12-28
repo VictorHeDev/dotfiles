@@ -36,6 +36,21 @@
   change needs it.
 - Prefer formatted and colored terminal output where it helps readability.
 
+## Collaboration protocol
+- For multi-finding work, handle one finding at a time and keep the change
+  limited to that finding.
+- After each code or configuration change, run the project's canonical format,
+  lint, and test command before moving on.
+- When I request an adversarial review, run one focused review per finding after
+  checks pass and before committing. Do not spawn review agents otherwise.
+- Stage, commit, push, create PRs, or merge only when I explicitly ask. In a
+  Hunk review, "apply changes" explicitly authorizes the edit, commit, and
+  reload described below.
+- Follow my requested Hunk cadence. When I ask for a review after a batch, wait
+  until the batch is complete, reload Hunk to the relevant diff range, annotate
+  the important hunks, navigate to the start, and walk me through it. Verify the
+  Hunk session is current before saying it is ready.
+
 ## Hunk review
 - Two panes: a plain-language summary in the chat, and a Hunk session with
   formatted annotations for the line-level detail.
